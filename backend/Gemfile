@@ -1,0 +1,21 @@
+source 'https://rubygems.org'
+git_source(:github) { |repo| "https://github.com/#{repo}.git" }
+
+ruby '2.7.8'
+
+gem 'rails', '~> 6.0.6'
+# sqlite3 removed - not needed for API-only app that proxies to external API
+gem 'puma', '~> 4.3'
+gem 'rack-cors', '~> 1.1'
+gem 'httparty', '~> 0.20'
+gem 'ffi', '~> 1.15.0'
+gem 'dotenv-rails', '~> 2.7'
+
+group :development, :test do
+  gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
+end
+
+group :development do
+  gem 'listen', '~> 3.2'
+end
+

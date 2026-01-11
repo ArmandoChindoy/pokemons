@@ -1,0 +1,14 @@
+#!/usr/bin/env ruby
+# Fix logger compatibility before loading Rails
+require 'logger'
+
+# Patch ActiveSupport before it loads
+module ActiveSupport
+  module LoggerThreadSafeLevel
+    Logger = ::Logger
+  end
+end
+
+APP_PATH = File.expand_path('../config/application', __dir__)
+require_relative '../config/boot'
+require 'rails/commands'
